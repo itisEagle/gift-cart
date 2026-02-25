@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Admin Panel - Nepal Gamer</title>
+    <link rel="stylesheet" href="style.css">
+    <style>body { background: #000; }</style>
+</head>
+<body>
+    <nav style="background: #111;">
+        <div class="logo" style="color: var(--danger)">ADMIN<span style="color:white">PANEL</span></div>
+        <div class="nav-links">
+            <button onclick="showAdminSection('admin-dash')">Dashboard</button>
+            <button onclick="showAdminSection('admin-recharge')">Recharges</button>
+            <button onclick="showAdminSection('admin-products')">Products</button>
+            <button onclick="showAdminSection('admin-codes')">Codes</button>
+            <button onclick="logoutAdmin()">Logout</button>
+        </div>
+    </nav>
+
+    <div id="loading-admin" style="text-align: center; margin-top: 50px;">Verifying Admin Access...</div>
+
+    <div id="admin-content" class="container hidden">
+        
+        <!-- Stats -->
+        <section id="admin-dash">
+            <h2>Overview</h2>
+            <div class="dashboard-stats">
+                <div class="stat-card"><h3><span id="stat-users">0</span></h3><p>Users</p></div>
+                <div class="stat-card"><h3><span id="stat-pending">0</span></h3><p>Pending Requests</p></div>
+                <div class="stat-card"><h3><span id="stat-revenue">0</span></h3><p>Revenue (Est.)</p></div>
+            </div>
+        </section>
+
+        <!-- Recharge Requests -->
+        <section id="admin-recharge" class="hidden">
+            <h2>Pending Recharges</h2>
+            <div id="recharge-list" class="product-grid" style="grid-template-columns: 1fr;"></div>
+        </section>
+
+        <!-- Product Management -->
+        <section id="admin-products" class="hidden">
+            <h2>Manage Products</h2>
+            <div class="form-group" style="background: #222; padding: 20px; border-radius: 10px;">
+                <h4>Add New Product</h4>
+                <input type="text" id="new-prod-platform" placeholder="Platform (e.g. Free Fire)" style="margin-bottom: 5px;">
+                <input type="text" id="new-prod-name" placeholder="Display Name (e.g. 100 Diamonds)" style="margin-bottom: 5px;">
+                <input type="number" id="new-prod-price" placeholder="Price (NPR)">
+                <button class="btn btn-primary" onclick="addProduct()" style="margin-top: 10px;">Add Product</button>
+            </div>
+            <div id="admin-prod-list"></div>
+        </section>
+
+        <!-- Code Management -->
+        <section id="admin-codes" class="hidden">
+            <h2>Manage Gift Codes</h2>
+            <div class="form-group" style="background: #222; padding: 20px; border-radius: 10px;">
+                <h4>Upload Code</h4>
+                <select id="code-platform">
+                    <option value="Free Fire">Free Fire</option>
+                    <option value="PUBG">PUBG</option>
+                    <option value="Valorant">Valorant</option>
+                    <option value="Steam">Steam</option>
+                    <option value="Google Play">Google Play</option>
+                </select>
+                <input type="number" id="code-amount" placeholder="Value/Price match" style="margin: 5px 0;">
+                <input type="text" id="code-string" placeholder="THE-GIFT-CODE-XYZ">
+                <button class="btn btn-success" style="background: var(--success); color: black;" onclick="addCode()">Save Code</button>
+            </div>
+        </section>
+    </div>
+
+    <!-- Image Modal -->
+    <div id="img-modal" class="modal hidden">
+        <div class="modal-content" style="text-align: center;">
+            <span class="close-modal" onclick="document.getElementById('img-modal').classList.add('hidden')">&times;</span>
+            <img id="modal-img-src" src="" style="max-width: 100%; max-height: 400px;">
+        </div>
+    </div>
+
+    <script type="module" src="admin.js"></script>
+</body>
+</html>

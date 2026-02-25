@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nepal Gamer Gift Cards</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+
+    <!-- Login Page -->
+    <section id="login-page">
+        <h1 class="logo" style="font-size: 3rem; margin-bottom: 2rem;">NEPAL<span style="color:var(--neon-blue)">GAMER</span></h1>
+        <button id="google-login-btn" class="btn">
+            <i class="fab fa-google"></i> Sign in with Google
+        </button>
+    </section>
+
+    <!-- Main App (Hidden by default) -->
+    <div id="main-app" class="hidden">
+        <nav>
+            <div class="logo">Nepal<span style="color:var(--neon-blue)">Gamer</span></div>
+            <div class="nav-links">
+                <button onclick="showSection('dashboard')">Home</button>
+                <button onclick="showSection('store')">Store</button>
+                <button onclick="showSection('wallet')">Wallet</button>
+                <button onclick="showSection('history')">History</button>
+                <button onclick="logout()">Logout</button>
+            </div>
+        </nav>
+
+        <!-- Dashboard -->
+        <section id="dashboard" class="container">
+            <h2>Welcome, <span id="user-name">Gamer</span></h2>
+            <div class="dashboard-stats">
+                <div class="stat-card">
+                    <h3>NPR <span id="wallet-balance">0.00</span></h3>
+                    <p>Current Balance</p>
+                </div>
+            </div>
+            <div style="text-align: center; margin-top: 20px;">
+                <button class="btn btn-primary" onclick="showSection('store')">Buy Gift Cards</button>
+                <button class="btn btn-primary" onclick="showSection('wallet')">Add Funds</button>
+            </div>
+        </section>
+
+        <!-- Store Section -->
+        <section id="store" class="container hidden">
+            <h2 style="margin-bottom: 20px; border-bottom: 1px solid var(--neon-blue);">Game Store</h2>
+            
+            <div class="form-group">
+                <select id="platform-filter" onchange="loadProducts()">
+                    <option value="all">All Platforms</option>
+                    <option value="Free Fire">Free Fire</option>
+                    <option value="PUBG">PUBG / BGMI</option>
+                    <option value="Valorant">Valorant</option>
+                    <option value="Steam">Steam</option>
+                    <option value="PlayStation">PlayStation</option>
+                    <option value="Xbox">Xbox</option>
+                    <option value="Roblox">Roblox</option>
+                    <option value="Google Play">Google Play</option>
+                </select>
+            </div>
+
+            <div id="products-container" class="product-grid">
+                <!-- Products loaded dynamically -->
+            </div>
+        </section>
+
+        <!-- Wallet / Recharge Section -->
+        <section id="wallet" class="container hidden">
+            <h2>Wallet Top-up</h2>
+            <div class="stat-card" style="max-width: 500px; margin: 0 auto; text-align: left;">
+                <p><strong>eSewa ID:</strong> <span style="color:var(--neon-green); font-size: 1.2rem;">9800000000</span> (GamerStore)</p>
+                <p style="font-size: 0.9rem; color: #888;">Send money to the number above and upload the screenshot.</p>
+                <br>
+                <form id="recharge-form">
+                    <div class="form-group">
+                        <label>Amount (NPR)</label>
+                        <input type="number" id="recharge-amount" min="10" required placeholder="e.g. 500">
+                    </div>
+                    <div class="form-group">
+                        <label>Payment Screenshot</label>
+                        <input type="file" id="recharge-screenshot" accept="image/*" required>
+                    </div>
+                    <button type="submit" class="btn btn-primary" style="width: 100%">Submit Request</button>
+                </form>
+                <div id="recharge-msg" style="margin-top: 10px;"></div>
+            </div>
+
+            <h3 style="margin-top: 30px;">Recharge History</h3>
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr><th>Date</th><th>Amount</th><th>Status</th></tr>
+                    </thead>
+                    <tbody id="recharge-history-body"></tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- Order History -->
+        <section id="history" class="container hidden">
+            <h2>My Purchases</h2>
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr><th>Order ID</th><th>Platform</th><th>Value</th><th>Code</th><th>Date</th></tr>
+                    </thead>
+                    <tbody id="order-history-body"></tbody>
+                </table>
+            </div>
+        </section>
+    </div>
+
+    <!-- Purchase Confirmation Modal -->
+    <div id="purchase-modal" class="hidden modal">
+        <div class="modal-content">
+            <span class="close-modal" onclick="closeModal('purchase-modal')">&times;</span>
+            <h3>Confirm Purchase</h3>
+            <p id="modal-product-details"></p>
+            <br>
+            <p>Wallet Balance: NPR <span id="modal-wallet-bal"></span></p>
+            <p style="color: var(--neon-green)">Price: NPR <span id="modal-price"></span></p>
+            <br>
+            <button id="confirm-buy-btn" class="btn btn-primary" style="width: 100%">Confirm & Buy</button>
+            <p id="buy-msg" style="text-align: center; margin-top: 10px;"></p>
+        </div>
+    </div>
+
+    <script type="module" src="app.js"></script>
+</body>
+</html>
